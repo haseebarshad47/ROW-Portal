@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "task": {
+      "title": "Task",
+      "description": "A single task item in the project management tool.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the task." },
+        "client": { "type": "string", "description": "The name of the client the task is for." },
+        "task": { "type": "string", "description": "The description of the task." },
+        "assigned": { "type": "string", "description": "The name of the team member the task is assigned to." },
+        "status": { "type": "string", "enum": ["pending", "inprogress", "completed"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"], "description": "The priority of the task." },
+        "due": { "type": "string", "format": "date", "description": "The due date of the task in YYYY-MM-DD format." },
+        "repeat": { "type": "string", "enum": ["none", "daily", "weekly", "fortnightly", "monthly"] },
+        "proofLink": { "type": "string", "description": "A URL to the proof of work." },
+        "completedOn": { "type": "string", "format": "date", "description": "The date the task was completed in YYYY-MM-DD format." },
+        "platform": { "type": "string" },
+        "taskType": { "type": "string" }
+      },
+      "required": ["id", "client", "task", "assigned", "status", "due"]
+    },
+    "client": {
+      "title": "Client",
+      "description": "A client entity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "hidden": { "type": "boolean", "description": "If true, the client is hidden from active lists." },
+        "phone": { "type": "string", "description": "Client's WhatsApp phone number, including country code." }
+      },
+      "required": ["id", "name"]
+    },
+    "teamMember": {
+      "title": "Team Member",
+      "description": "A team member entity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "attendanceRecord": {
+        "title": "Attendance Record",
+        "description": "A record of a team member's attendance on a specific date.",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "date": { "type": "string", "format": "date" },
+            "member": { "type": "string" },
+            "status": { "type": "string", "enum": ["Present", "Absent", "Leave", "Half Day"] }
+        },
+        "required": ["id", "date", "member", "status"]
+    },
+    "importantNote": {
+      "title": "Important Note",
+      "description": "A singleton document for storing an important note.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" }
+      },
+      "required": ["id", "text"]
+    }
+  },
+  "auth": {
+    "providers": []
+  },
+  "firestore": {
+    "/tasks": {
+      "schema": { "$ref": "#/entities/task" },
+      "description": "Collection of all tasks."
+    },
+    "/clients": {
+      "schema": { "$ref": "#/entities/client" },
+      "description": "Collection of all clients."
+    },
+    "/team": {
+      "schema": { "$ref": "#/entities/teamMember" },
+      "description": "Collection of all team members."
+    },
+    "/attendance": {
+        "schema": { "$ref": "#/entities/attendanceRecord" },
+        "description": "Collection of attendance records."
+    },
+    "/notes/important": {
+        "schema": { "$ref": "#/entities/importantNote" },
+        "description": "Singleton document for the important note."
+    }
+  }
+}
